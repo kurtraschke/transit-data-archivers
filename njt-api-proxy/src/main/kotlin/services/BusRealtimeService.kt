@@ -10,25 +10,25 @@ import java.util.concurrent.CompletableFuture
 
 internal interface BusRealtimeService : RealtimeService {
     @FormUrlEncoded
-    @POST("api/GTFS/authenticateUser")
+    @POST("api/GTFSG2/authenticateUser")
     override fun authenticateUser(
         @Field("username") username: String,
         @Field("password") password: String
     ): Call<AuthenticateUserResponse>
 
     @FormUrlEncoded
-    @POST("api/GTFS/getGTFS")
+    @POST("api/GTFSG2/getGTFS")
     override fun getGTFS(@Field("token") token: String): CompletableFuture<ResponseBody>
 
     @FormUrlEncoded
-    @POST("api/GTFS/getAlerts")
+    @POST("api/GTFSG2/getAlerts")
     override fun getAlerts(@Field("token") token: String): CompletableFuture<ResponseBody>
 
     @FormUrlEncoded
-    @POST("api/GTFS/getTripUpdates")
+    @POST("api/GTFSG2/getTripUpdates")
     override fun getTripUpdates(@Field("token") token: String): CompletableFuture<ResponseBody>
 
     @FormUrlEncoded
-    @POST("api/GTFS/getVehiclePositions")
+    @POST("api/GTFSG2/getVehiclePositions")
     override fun getVehiclePositions(@Field("token") token: String): CompletableFuture<ResponseBody>
 }
