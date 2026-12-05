@@ -62,7 +62,7 @@ class ArchiverIT {
     }
 
     companion object {
-        private val TEST_SETUP_SQL = """
+        private const val TEST_SETUP_SQL = """
             CREATE TABLE feed_contents
             (
                 producer LowCardinality(String),
@@ -85,7 +85,7 @@ class ArchiverIT {
             ORDER BY (producer, feed, fetch_time);
             """.trimIndent()
 
-        private val TEST_CONFIGURATION_YAML = """
+        private const val TEST_CONFIGURATION_YAML = """
             feeds:
               - producer: MBTA
                 feed: TU

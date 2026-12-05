@@ -121,13 +121,13 @@ internal class FeedArchiveJob : Job {
                         ignoreAllTLSErrors()
                     }
 
-                    feed.basicAuthCredentials?.let {
+                    feed.basicAuthCredentials?.let { (val username, val password) ->
                         authenticator(Authenticator { _, response ->
                             if (response.request.header(AUTHORIZATION) != null) {
                                 return@Authenticator null
                             }
 
-                            val credential = Credentials.basic(it.username, it.password.toString())
+                            val credential = Credentials.basic(username, password.value)
                             response.request.newBuilder().header(AUTHORIZATION, credential).build()
                         })
                     }

@@ -96,7 +96,7 @@ internal fun runProxy(
 
     val proxy = pf.proxy()
 
-    val appVersion = pf.appVersion()
+    (val groupId, val artifactId, val version, val commitId, val branch, val buildTimestamp) = pf.appVersion()
 
     val meterRegistry = pf.prometheusMeterRegistry()
 
@@ -114,12 +114,12 @@ internal fun runProxy(
         .labelNames("group", "artifact", "version", "branch", "commit", "buildTimestamp")
         .register(meterRegistry.prometheusRegistry)
         .setLabelValues(
-            appVersion.groupId,
-            appVersion.artifactId,
-            appVersion.version,
-            appVersion.branch,
-            appVersion.commitId,
-            appVersion.buildTimestamp.toKotlinInstant().epochSeconds.toString()
+            groupId,
+            artifactId,
+            version,
+            branch,
+            commitId,
+            buildTimestamp.toKotlinInstant().epochSeconds.toString()
         )
 
     Runtime.getRuntime().addShutdownHook(Thread { proxy.stop() })

@@ -19,14 +19,14 @@ class ClickHouseClientModule {
         @Singleton
         fun provideClient(hdc: HasDatabaseConfiguration, hoc: HasOperatorContact, appVersion: ApplicationVersion): Client {
             val userAgentString = constructUserAgentString(appVersion, hoc.operatorContact)
-            val database = hdc.database
+            (val url, val username, val password, val options) = hdc.database
 
             val client = Client.Builder()
-                .addEndpoint(database.url.toString())
+                .addEndpoint(url.toString())
                 .setClientName(userAgentString)
-                .setOptions(database.options)
-                .setUsername(database.username)
-                .setPassword(database.password.value)
+                .setOptions(options)
+                .setUsername(username)
+                .setPassword(password.value)
                 .useHttpCompression(true)
                 .useAsyncRequests(true)
                 .build()

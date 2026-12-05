@@ -115,7 +115,7 @@ internal class QueryProxy @Inject constructor(
 
                 if (queryConfiguration != null) {
                     val parameters = queryConfiguration.parameters.entries
-                        .associate { (k, v) ->
+                        .associate { [k, v] ->
                             k to ctx.queryParamAsClass(k, v.dataType.typeClass.java).required().get()
                         }
 

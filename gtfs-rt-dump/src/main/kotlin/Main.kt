@@ -122,7 +122,7 @@ internal enum class TimestampDisplay(private val tz: TimeZone) {
 
     fun enrichTimestamps(out: String): String {
         return TIMESTAMP_PATTERN.replace(out) { matchResult ->
-            val (m) = matchResult.destructured
+            val [m] = matchResult.destructured
 
             if (m == "" || m == "0") {
                 matchResult.value

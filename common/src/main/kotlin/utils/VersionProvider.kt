@@ -5,11 +5,11 @@ import systems.choochoo.transit_data_archivers.common.configuration.loadApplicat
 
 class VersionProvider : IVersionProvider {
     override fun getVersion(): Array<String> {
-        val applicationVersion = loadApplicationVersion()
+        (val artifactId, val version, val commitId, val buildTimestamp) = loadApplicationVersion()
 
         return arrayOf(
-            "${applicationVersion.artifactId} version ${applicationVersion.version}",
-            "Built from ${applicationVersion.commitId} at ${applicationVersion.buildTimestamp}"
+            "$artifactId version $version",
+            "Built from $commitId at $buildTimestamp"
         )
     }
 }

@@ -55,7 +55,7 @@ class ArchiverFallbackIT {
     }
 
     companion object {
-        private val TEST_CONFIGURATION_YAML = """
+        private const val TEST_CONFIGURATION_YAML = """
             fallback:
                 enabled: true
             

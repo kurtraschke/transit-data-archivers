@@ -121,7 +121,7 @@ internal class LineArchiveJob : Job {
                     null
                 }
             }
-            .map { (stationCode, predictionDetail) ->
+            .map { [stationCode, predictionDetail] ->
                 PredictionDetailFetchResult(
                     fetchTime,
                     lineCode,

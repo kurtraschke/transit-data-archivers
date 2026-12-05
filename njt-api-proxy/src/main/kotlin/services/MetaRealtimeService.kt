@@ -25,7 +25,7 @@ internal class MetaRealtimeService @Inject constructor(
     private val cache: LoadingCache<Pair<Environment, Mode>, RealtimeService> = CacheBuilder.newBuilder()
         .maximumSize((Environment.entries.size * Mode.entries.size).toLong())
         .recordStats()
-        .build(CacheLoader.from { (environment, mode) ->
+        .build(CacheLoader.from { [environment, mode] ->
             val retrofit = Retrofit.Builder()
                 .client(client)
                 .addConverterFactory(JacksonConverterFactory.create(om))

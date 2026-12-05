@@ -67,4 +67,4 @@ class LocalPathFallbackWriter(val basePath: Path, val compressionMode: Compressi
 }
 
 internal fun createPartitionPath(basePath: Path, partitionKeys: LinkedHashMap<String, String>): Path =
-    partitionKeys.entries.fold(basePath) { p, (k, v) -> p.resolve("$k=${URLEncoder.encode(v, UTF_8)}") }
+    partitionKeys.entries.fold(basePath) { p, [k, v] -> p.resolve("$k=${URLEncoder.encode(v, UTF_8)}") }

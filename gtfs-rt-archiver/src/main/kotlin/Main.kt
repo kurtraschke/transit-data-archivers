@@ -60,7 +60,7 @@ internal fun runArchiver(
     }
 
     configuration.feeds
-        .groupingBy { Pair(it.producer, it.feed) }
+        .groupingBy { (val producer, val feed) -> Pair(producer, feed) }
         .eachCount()
         .filterValues { it > 1 }
         .apply {
@@ -81,7 +81,7 @@ internal fun runArchiver(
         .build()
 
     val theArchiver = af.archiver()
-    val appVersion = af.appVersion()
+    (val groupId, val artifactId, val version, val commitId, val branch, val buildTimestamp) = af.appVersion()
     val shutdownListener = af.schedulerShutdownListener()
     val errorListener = af.schedulerErrorListener()
 
@@ -101,12 +101,12 @@ internal fun runArchiver(
         .labelNames("group", "artifact", "version", "branch", "commit", "buildTimestamp")
         .register(meterRegistry.prometheusRegistry)
         .setLabelValues(
-            appVersion.groupId,
-            appVersion.artifactId,
-            appVersion.version,
-            appVersion.branch,
-            appVersion.commitId,
-            appVersion.buildTimestamp.toKotlinInstant().epochSeconds.toString()
+            groupId,
+            artifactId,
+            version,
+            branch,
+            commitId,
+            buildTimestamp.toKotlinInstant().epochSeconds.toString()
         )
 
     val server = if (configuration.metrics.enabled) {

@@ -66,24 +66,24 @@ internal class Archiver @Inject constructor(
     private val scheduler: Scheduler
 ) {
     init {
-        val jobs = configuration.lines.map { lc ->
+        val jobs = configuration.lines.map { (val lineCode, val fetchInterval, val excludedStations) ->
             val jobDataMap = JobDataMap()
 
-            jobDataMap["lineCode"] = lc.lineCode
-            jobDataMap["excludedStations"] = lc.excludedStations
+            jobDataMap["lineCode"] = lineCode
+            jobDataMap["excludedStations"] = excludedStations
 
             val job = JobBuilder.newJob(LineArchiveJob::class.java)
-                .withIdentity(lc.lineCode, FETCH_GROUP)
+                .withIdentity(lineCode, FETCH_GROUP)
                 .usingJobData(jobDataMap)
                 .build()
 
             val trigger = TriggerBuilder.newTrigger()
-                .withIdentity(lc.lineCode, FETCH_GROUP)
+                .withIdentity(lineCode, FETCH_GROUP)
                 .let {
                     if (oneShot) {
                         it.startNow()
                     } else {
-                        val startTime = Clock.System.now() + randomDuration(lc.fetchInterval.v)
+                        val startTime = Clock.System.now() + randomDuration(fetchInterval.v)
                         it.startAt(Date.from(startTime.toJavaInstant()))
                     }
                 }
@@ -91,7 +91,7 @@ internal class Archiver @Inject constructor(
 
             if (!oneShot) {
                 scheduler.listenerManager.addJobListener(
-                    FixedDelayJobListener(job.key, lc.fetchInterval.v),
+                    FixedDelayJobListener(job.key, fetchInterval.v),
                     KeyMatcher.keyEquals(job.key)
                 )
             }
