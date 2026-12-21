@@ -33,10 +33,10 @@
         <kotlin.version>2.5.0</kotlin.version>
         <picocli.version>4.7.7</picocli.version>
         <slf4j.version>2.0.20</slf4j.version>
-        <protobuf.version>4.36.2</protobuf.version>
+        <protobuf.version>4.37.1</protobuf.version>
         <dagger.version>2.61</dagger.version>
         <retrofit.version>3.0.0</retrofit.version>
-        <hoplite.version>3.0.7</hoplite.version>
+        <hoplite.version>3.0.11</hoplite.version>
         <jaxb-tools.version>4.0.16</jaxb-tools.version>
     </properties>
 
@@ -153,12 +153,12 @@
 
                 <plugin>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.6.1</version>
+                    <version>3.7.0</version>
                 </plugin>
 
                 <plugin>
                     <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>3.6.1</version>
+                    <version>3.7.0</version>
                     <executions>
                         <execution>
                             <goals>
@@ -241,7 +241,7 @@
                 <plugin>
                     <groupId>io.github.git-commit-id</groupId>
                     <artifactId>git-commit-id-maven-plugin</artifactId>
-                    <version>10.0.2</version>
+                    <version>10.1.1</version>
                     <configuration>
                         <verbose>false</verbose>
                         <includeOnlyProperties>
@@ -262,7 +262,7 @@
                 <plugin>
                     <groupId>com.google.cloud.tools</groupId>
                     <artifactId>jib-maven-plugin</artifactId>
-                    <version>3.5.3</version>
+                    <version>3.5.4</version>
                     <configuration>
                         <from>
                             <image>amazoncorretto:25-al2023-headless</image>
@@ -299,7 +299,7 @@
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
                     <artifactId>versions-maven-plugin</artifactId>
-                    <version>2.25.3</version>
+                    <version>2.26.0</version>
                     <configuration>
                         <ruleSet>
                             <ignoreVersions>
@@ -379,7 +379,7 @@
             <dependency>
                 <groupId>io.micrometer</groupId>
                 <artifactId>micrometer-bom</artifactId>
-                <version>1.18.0</version>
+                <version>1.18.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -393,7 +393,7 @@
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
-                <version>2.23.0</version>
+                <version>2.23.1</version>
                 <scope>import</scope>
                 <type>pom</type>
             </dependency>
@@ -439,7 +439,7 @@
             <dependency>
                 <groupId>org.jetbrains.kotlinx</groupId>
                 <artifactId>kotlinx-datetime-jvm</artifactId>
-                <version>0.8.0</version>
+                <version>0.9.0</version>
             </dependency>
             <dependency>
                 <groupId>org.jetbrains.kotlinx</groupId>
@@ -468,7 +468,7 @@
             <dependency>
                 <groupId>org.wiremock</groupId>
                 <artifactId>wiremock</artifactId>
-                <version>3.13.2</version>
+                <version>3.13.3</version>
                 <scope>test</scope>
             </dependency>
 
@@ -576,7 +576,7 @@
             <dependency>
                 <groupId>io.arrow-kt</groupId>
                 <artifactId>arrow-core-jvm</artifactId>
-                <version>2.3.0.1</version>
+                <version>2.4.0</version>
             </dependency>
 
             <!-- dagger -->
@@ -592,13 +592,13 @@
             <dependency>
                 <groupId>jakarta.xml.bind</groupId>
                 <artifactId>jakarta.xml.bind-api</artifactId>
-                <version>4.0.5</version>
+                <version>4.0.6</version>
             </dependency>
 
             <dependency>
                 <groupId>com.sun.xml.bind</groupId>
                 <artifactId>jaxb-impl</artifactId>
-                <version>4.0.9</version>
+                <version>4.0.10</version>
                 <scope>runtime</scope>
             </dependency>
 
@@ -650,7 +650,7 @@
             <dependency>
                 <groupId>com.github.luben</groupId>
                 <artifactId>zstd-jni</artifactId>
-                <version>1.6.0-1</version>
+                <version>1.6.0-2</version>
             </dependency>
 
             <dependency>
@@ -688,17 +688,17 @@
             <dependency>
                 <groupId>org.apache.httpcomponents.client5</groupId>
                 <artifactId>httpclient5</artifactId>
-                <version>5.6.5</version>
+                <version>5.7</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.httpcomponents.core5</groupId>
                 <artifactId>httpcore5</artifactId>
-                <version>5.5</version>
+                <version>5.5.1</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.httpcomponents.core5</groupId>
                 <artifactId>httpcore5-h2</artifactId>
-                <version>5.5</version>
+                <version>5.5.1</version>
             </dependency>
 
             <!-- snakeyaml -->
